@@ -1,0 +1,29 @@
+name: Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B build
+
+      - name: Build
+        run: cmake --build build
+
+      - name: Smoke test
+        run: |
+          ./build/watermark examples/image1.bmp examples/image2.bmp result.bmp
+          test -s result.bmp
+
+      - name: Upload result
+        uses: actions/upload-artifact@v4
+        with:
+          name: result-bmp
+          path: result.bmp

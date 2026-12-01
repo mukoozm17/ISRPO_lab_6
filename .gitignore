@@ -1,0 +1,5 @@
+build/
+*.o
+watermark
+.DS_Store
+result.bmp
